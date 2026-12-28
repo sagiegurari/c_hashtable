@@ -25,7 +25,7 @@ static void _test_assert_value(struct HashTableEntries entries, char *key, void 
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   struct HashTableEntries entries = hashtable_entries(NULL);
 
@@ -127,7 +127,7 @@ void test_impl()
 } /* test_impl */
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

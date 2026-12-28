@@ -24,7 +24,7 @@ static void _test_assert_value(char **array, char *value, size_t size)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   char **keys = hashtable_keys(NULL);
 
@@ -117,7 +117,7 @@ void test_impl()
 } /* test_impl */
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

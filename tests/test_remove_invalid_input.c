@@ -1,7 +1,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   bool done = hashtable_remove(NULL, "key");
 
@@ -16,7 +16,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

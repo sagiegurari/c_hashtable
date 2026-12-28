@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-void test_run(void (*fn)());
-void test_fail();
+void test_run(void (*fn)(void));
+void test_fail(void);
 void assert_true(bool);
 
 void assert_num_equal(size_t, size_t);

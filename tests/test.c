@@ -13,7 +13,7 @@ void test_run(void (*fn)(void))
 }
 
 
-void test_fail()
+void test_fail(void)
 {
   printf(" Error\n");
   exit(1);

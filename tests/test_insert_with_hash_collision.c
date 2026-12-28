@@ -8,7 +8,7 @@ static size_t _test_hash_function(char *key)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   struct HashTableOptions options = { .table_size = 5, .chain_max_size = 0, .hash_function = _test_hash_function };
   struct HashTable        *table  = hashtable_new_with_options(options);
@@ -43,7 +43,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }
