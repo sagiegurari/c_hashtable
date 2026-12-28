@@ -60,7 +60,16 @@ struct HashTable *hashtable_new_with_options(struct HashTableOptions options)
   }
 
   struct HashTable *table = malloc(sizeof(struct HashTable));
-  table->values         = vector_new_with_options(table_size, false);
+  if (table == NULL)
+  {
+    return(NULL);
+  }
+  table->values = vector_new_with_options(table_size, false);
+  if (table->values == NULL)
+  {
+    free(table);
+    return(NULL);
+  }
   table->chain_max_size = options.chain_max_size;
   table->hash_function  = options.hash_function;
   if (table->hash_function == NULL)
@@ -125,6 +134,10 @@ bool hashtable_insert(struct HashTable *table, char *key, void *value, void (*re
   }
 
   struct HashTableEntry *entry = malloc(sizeof(struct HashTableEntry));
+  if (entry == NULL)
+  {
+    return(false);
+  }
   entry->key     = key;
   entry->value   = value;
   entry->release = release;
@@ -139,9 +152,6 @@ bool hashtable_insert(struct HashTable *table, char *key, void *value, void (*re
 
   return(context.done);
 } /* hashtable_insert */
-
-char **hashtable_keys(struct HashTable *);
-
 
 void *hashtable_get(struct HashTable *table, char *key)
 {
@@ -231,7 +241,7 @@ static size_t _hashtable_hash_function(char *key)
 
   for (int char_index = 0; key[char_index]; char_index++)
   {
-    index = 31 * index + (size_t)key[char_index];
+    index = 31 * index + (size_t)(unsigned char)key[char_index];
   }
 
   return(index);
@@ -277,7 +287,15 @@ static struct HashTableChainAndIndex _hashtable_get_chain(struct HashTable *tabl
       chain = vector_new();
     }
 
-    vector_set(table->values, chain_and_index.index, chain);
+    if (chain == NULL)
+    {
+      chain = NULL;
+    }
+    else if (vector_set(table->values, chain_and_index.index, chain) == NULL && vector_get(table->values, chain_and_index.index) != chain)
+    {
+      vector_release(chain);
+      chain = NULL;
+    }
   }
 
   chain_and_index.vector = chain;
@@ -357,6 +375,10 @@ static void *_hashtable_remove_entry_callback(struct HashTable *table, struct Ve
   _hashtable_noop(table);
 
   bool *bool_ptr = (bool *)context;
+  if (bool_ptr == NULL)
+  {
+    return(NULL);
+  }
   if (entry == NULL)
   {
     *bool_ptr = false;
@@ -365,7 +387,10 @@ static void *_hashtable_remove_entry_callback(struct HashTable *table, struct Ve
   {
     _hashtable_entry_release(entry);
     vector_remove(chain, index);
-    table->count = table->count - 1;
+    if (table->count)
+    {
+      table->count = table->count - 1;
+    }
     *bool_ptr    = true;
   }
 
@@ -417,10 +442,24 @@ struct HashTableEntries _hashtable_entries(struct HashTable *table, bool include
     return(entries);
   }
 
+  if (!table->count)
+  {
+    return(entries);
+  }
   entries.keys = malloc(sizeof(char *) * table->count);
+  if (entries.keys == NULL)
+  {
+    return(entries);
+  }
   if (include_values)
   {
     entries.values = malloc(sizeof(void *) * table->count);
+    if (entries.values == NULL)
+    {
+      free(entries.keys);
+      entries.keys = NULL;
+      return(entries);
+    }
   }
 
   size_t table_size  = vector_size(table->values);
@@ -435,6 +474,10 @@ struct HashTableEntries _hashtable_entries(struct HashTable *table, bool include
       for (size_t chain_index = 0; chain_index < chain_size; chain_index++)
       {
         struct HashTableEntry *entry = vector_get(chain, chain_index);
+        if (entry == NULL || entry_index >= table->count)
+        {
+          continue;
+        }
         entries.keys[entry_index] = entry->key;
         if (include_values)
         {

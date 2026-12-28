@@ -6,7 +6,7 @@
 static void release_key_and_value(char *key, void *value);
 
 
-int main()
+int main(void)
 {
   bool   done   = false;
   size_t size   = 0;
