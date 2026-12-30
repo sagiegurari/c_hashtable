@@ -1,6 +1,6 @@
 # hashtable
 
-[![CI](https://github.com/sagiegurari/c_hashtable/workflows/CI/badge.svg?branch=master)](https://github.com/sagiegurari/c_hashtable/actions)
+[![CI](https://github.com/sagiegurari/c_hashtable/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sagiegurari/c_hashtable/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/sagiegurari/c_hashtable)](https://github.com/sagiegurari/c_hashtable/releases)
 [![license](https://img.shields.io/github/license/sagiegurari/c_hashtable)](https://github.com/sagiegurari/c_hashtable/blob/master/LICENSE)
 
